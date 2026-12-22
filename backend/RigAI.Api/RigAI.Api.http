@@ -1,0 +1,11 @@
+@RigAI.Api_HostAddress = http://localhost:5092
+
+GET {{RigAI.Api_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+###
+
+GET {{RigAI.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

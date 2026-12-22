@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="RigAI.Api/RigAI.Api.csproj" />
+  <Project Path="RigAI.Application/RigAI.Application.csproj" />
+  <Project Path="RigAI.Domain/RigAI.Domain.csproj" />
+  <Project Path="RigAI.Infrastructure/RigAI.Infrastructure.csproj" />
+  <Project Path="RigAI.Worker/RigAI.Worker.csproj" />
+</Solution>
