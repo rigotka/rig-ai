@@ -1,14 +1,8 @@
-const API_URL = process.env.NEXT_PUBLIC_API_URL;
-
 export async function apiRequest<T>(
   endpoint: string,
   options?: RequestInit,
 ): Promise<T> {
-  if (!API_URL) {
-    throw new Error("NEXT_PUBLIC_API_URL is not defined");
-  }
-
-  const response = await fetch(`${API_URL}${endpoint}`, {
+  const response = await fetch(`/api/backend${endpoint}`, {
     ...options,
     headers: {
       "Content-Type": "application/json",
