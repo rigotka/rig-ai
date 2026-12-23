@@ -480,7 +480,7 @@ export default function WorkersPage() {
                     </span>
 
                     <DropdownMenu>
-                      <DropdownMenuTrigger asChild>
+                      <DropdownMenuTrigger>
                         <Button variant="ghost" size="icon" className="size-7">
                           <MoreHorizontal className="size-4" />
                         </Button>
@@ -664,7 +664,7 @@ export default function WorkersPage() {
                 <Select
                   value={provider}
                   onValueChange={(value) => {
-                    setProvider(value);
+                    // setProvider(value);
                     setModel(
                       value === "gemini"
                         ? "nano-banana-pro"
@@ -684,7 +684,10 @@ export default function WorkersPage() {
 
               <div className="space-y-1.5">
                 <Label className="text-xs">Модель</Label>
-                <Select value={model} onValueChange={setModel}>
+                <Select
+                  value={model}
+                  // onValueChange={setModel}
+                >
                   <SelectTrigger className="h-8 text-xs">
                     <SelectValue />
                   </SelectTrigger>
@@ -756,7 +759,7 @@ export default function WorkersPage() {
                 max={10}
                 step={1}
                 value={concurrency}
-                onValueChange={setConcurrency}
+                // onValueChange={setConcurrency}
               />
               <div className="flex justify-between text-[10px] text-muted-foreground">
                 <span>1 запрос</span>

@@ -242,7 +242,7 @@ export default function SourcesAdmin() {
                   />
                 </div>
 
-                <Select
+                {/* <Select
                   value={selectedCity}
                   onValueChange={(value) => {
                     setSelectedCity(value);
@@ -262,11 +262,11 @@ export default function SourcesAdmin() {
                       </SelectItem>
                     ))}
                   </SelectContent>
-                </Select>
+                </Select> */}
 
                 <Select
                   value={selectedSchool}
-                  onValueChange={setSelectedSchool}
+                  // onValueChange={setSelectedSchool}
                 >
                   <SelectTrigger className="h-9 w-full sm:w-[180px]">
                     <SelectValue>
