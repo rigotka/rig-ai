@@ -2,7 +2,7 @@ using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 using System.Text;
 using Amazon.S3;
-using RigAI.Application.Interfaces;
+using Microsoft.EntityFrameworkCore;
 using RigAI.Application.Interfaces.Services;
 using RigAI.Infrastructure;
 
@@ -57,9 +57,13 @@ var app = builder.Build();
 
 using (var scope = app.Services.CreateScope())
 {
-    var password = app.Configuration["AdminBootstrap:Password"]
-                   ?? throw new InvalidOperationException("Admin password is not configured.");
+    var dbContext = scope.ServiceProvider.GetRequiredService<RigAiDbContext>();
+
+    await dbContext.Database.MigrateAsync();
+
+    var password = app.Configuration["AdminBootstrap:Password"] ?? throw new InvalidOperationException("Admin password is not configured.");
     var userService = scope.ServiceProvider.GetRequiredService<IApplicationUserService>();
+
     await userService.CreateInitialAsync(password);
 }
 
