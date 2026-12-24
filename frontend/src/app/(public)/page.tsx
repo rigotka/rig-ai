@@ -3,6 +3,7 @@ import Link from "next/link";
 export default function HomePage() {
   return (
     <div>
+      secure?
       <div>главяная страница</div>
       <div>примеры фоток</div>
       <div>главяная старница</div>

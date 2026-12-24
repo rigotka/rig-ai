@@ -35,6 +35,8 @@ services:
     image: ghcr.io/rigotka/rig-ai-frontend:latest
     container_name: rigai-frontend
     restart: unless-stopped
+    ports:
+      - "127.0.0.1:3000:3000"
     environment:
       NODE_ENV: production
       API_URL: http://backend:8080
