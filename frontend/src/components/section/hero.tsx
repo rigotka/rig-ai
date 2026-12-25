@@ -1,8 +1,22 @@
+import { useState } from "react";
 import { Header } from "../layout/header";
 import { ExamplesGallery } from "../main/ examples-gallery";
 import { Button } from "../ui/button";
 
+const gradients = [
+  "from-teal-400 via-sky-500 to-violet-500",
+  "from-pink-400 via-rose-500 to-orange-400",
+  "from-blue-400 via-indigo-500 to-purple-500",
+  "from-emerald-400 via-teal-500 to-cyan-500",
+  "from-amber-400 via-orange-500 to-red-500",
+  "from-fuchsia-400 via-purple-500 to-indigo-500",
+];
+
 export default function HeroSetcion() {
+  const [gradient] = useState(
+    () => gradients[Math.floor(Math.random() * gradients.length)],
+  );
+
   return (
     <section className="flex min-h-screen flex-col overflow-hidden">
       <Header />
@@ -13,7 +27,9 @@ export default function HeroSetcion() {
             <h1 className="max-w-2xl text-4xl leading-[1.05] font-black tracking-[-0.04em] sm:text-5xl lg:text-6xl">
               Современные школьные и детсадовские фотографии
               <br />
-              <span className="inline-block bg-gradient-to-r from-teal-400 via-sky-500 to-violet-500 bg-clip-text text-transparent">
+              <span
+                className={`inline-block bg-gradient-to-r ${gradient} bg-clip-text text-transparent`}
+              >
                 без скучных фонов
               </span>
             </h1>
@@ -38,7 +54,9 @@ export default function HeroSetcion() {
               </Button>
             </div>
           </div>
-          <ExamplesGallery />
+          {typeof window !== "undefined" && window.innerWidth >= 1024 && (
+            <ExamplesGallery />
+          )}
         </div>
       </div>
     </section>

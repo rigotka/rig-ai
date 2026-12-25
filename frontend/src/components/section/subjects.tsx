@@ -28,7 +28,7 @@ export default function SubjectsSetcion() {
   const items = [...half, ...half];
 
   return (
-    <section className="overflow-hidden bg-white py-20">
+    <section className="overflow-hidden bg-gray-200 py-20">
       <div className="container mx-auto px-4 lg:px-12">
         <h2 className="mb-4 text-3xl font-bold sm:text-4xl">Наши образы</h2>
         <p className="mb-10 max-w-2xl text-lg text-muted-foreground">
