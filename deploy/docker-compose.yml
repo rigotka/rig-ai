@@ -27,6 +27,11 @@ services:
       Jwt__Issuer: ${JWT_ISSUER}
       Jwt__Audience: ${JWT_AUDIENCE}
       AdminBootstrap__Password: ${ADMIN_PASSWORD}
+      S3__AccessKey: ${S3_ACCESS_KEY}
+      S3__SecretKey: ${S3_SECRET_KEY}
+      S3__ServiceUrl: https://s3.kz-1.srvstorage.kz
+      S3__Region: kz-1
+      S3__BucketName: photo-test
     depends_on:
       postgres:
         condition: service_healthy
