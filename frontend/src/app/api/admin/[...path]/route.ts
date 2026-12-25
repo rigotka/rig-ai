@@ -23,8 +23,25 @@ async function proxy(request: NextRequest, { params }: RouteContext) {
 
   const isReadOnly = ["GET", "HEAD"].includes(request.method);
 
-  if (!isReadOnly && request.headers.get("origin") !== request.nextUrl.origin) {
-    return NextResponse.json({ message: "Invalid origin" }, { status: 403 });
+  if (!isReadOnly) {
+    const origin = request.headers.get("origin");
+    const host =
+      request.headers.get("x-forwarded-host") || request.headers.get("host");
+
+    let validOrigin = false;
+
+    try {
+      validOrigin =
+        !!origin &&
+        !!host &&
+        new URL(origin).host === host.split(",")[0].trim();
+    } catch {
+      validOrigin = false;
+    }
+
+    if (!validOrigin) {
+      return NextResponse.json({ message: "Invalid origin" }, { status: 403 });
+    }
   }
 
   const { path } = await params;
