@@ -13,16 +13,19 @@ async function proxy(request: NextRequest) {
   const path = request.nextUrl.pathname.replace("/api/backend", "");
 
   try {
-    const response = await fetch(`${API_URL}${path}${request.nextUrl.search}`, {
-      method: request.method,
-      headers: {
-        "Content-Type": "application/json",
+    const response = await fetch(
+      `${API_URL.replace(/\/$/, "")}/api${path}${request.nextUrl.search}`,
+      {
+        method: request.method,
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: ["GET", "HEAD"].includes(request.method)
+          ? undefined
+          : await request.text(),
+        cache: "no-store",
       },
-      body: ["GET", "HEAD"].includes(request.method)
-        ? undefined
-        : await request.text(),
-      cache: "no-store",
-    });
+    );
 
     return new NextResponse(response.body, {
       status: response.status,

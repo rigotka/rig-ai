@@ -5,7 +5,7 @@ using RigAI.Application.Interfaces.Services;
 
 namespace RigAI.Api.Controllers;
 
-[Authorize]
+
 [ApiController]
 [Route("api/subjects")]
 public class SubjectsController(ISubjectService subjectService) : ControllerBase
@@ -17,6 +17,7 @@ public class SubjectsController(ISubjectService subjectService) : ControllerBase
         return Ok(subjects);
     }
 
+    [Authorize]
     [HttpPost]
     public async Task<IActionResult> Create([FromForm] CreateSubjectCommand request, CancellationToken cancellationToken)
     {
@@ -24,6 +25,7 @@ public class SubjectsController(ISubjectService subjectService) : ControllerBase
         return Ok();
     }
     
+    [Authorize]
     [HttpPut("{id:guid}")]
     public async Task<IActionResult> Update(Guid id, [FromForm] UpdateSubjectCommand request, CancellationToken cancellationToken)
     {
@@ -31,6 +33,7 @@ public class SubjectsController(ISubjectService subjectService) : ControllerBase
         return Ok();
     }
     
+    [Authorize]
     [HttpDelete("{id:guid}")]
     public async Task<IActionResult> Delete(Guid id, CancellationToken cancellationToken)
     {

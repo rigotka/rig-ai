@@ -1,30 +1,35 @@
 import Link from "next/link";
 
 const navigation = [
-  { title: "Запись", href: "booking" },
-  { title: "Получить", href: "get-photos" },
-  { title: "О нас", href: "about" },
+  { title: "Запись", href: "/booking" },
+  { title: "Получить", href: "/get-photos" },
+  { title: "О нас", href: "/about" },
 ];
 
 export function Header() {
   return (
-    <header className="border-b">
-      <div className="container mx-auto flex h-15 items-center justify-between px-4">
-        <Link href="/" className="text-xl font-bold">
+    <header className="w-full">
+      <div className="container mx-auto flex h-24 items-center justify-between px-8 lg:px-12">
+        <Link href="/" className="text-2xl font-bold tracking-tight">
           RigAI
         </Link>
-        <nav className="flex items-center gap-8">
+
+        <nav className="flex items-center gap-12">
           {navigation.map((item) => (
             <Link
               key={item.href}
               href={item.href}
-              className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+              className="text-base font-medium text-muted-foreground transition-colors duration-200 hover:text-foreground"
             >
               {item.title}
             </Link>
           ))}
         </nav>
-        ацуацу
+
+        <Link
+          href="/get-photos"
+          className="text-base font-medium transition-colors hover:text-muted-foreground"
+        ></Link>
       </div>
     </header>
   );
