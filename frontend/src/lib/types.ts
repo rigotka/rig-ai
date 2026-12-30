@@ -57,3 +57,8 @@ export interface Subject {
   referenceKey: string;
   referenceUrl: string;
 }
+
+// Individual Order
+export type Preview = { id: string; file: File; url: string };
+
+export type Gender = 1 | 2;
